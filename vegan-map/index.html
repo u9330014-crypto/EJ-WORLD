@@ -163,9 +163,6 @@ footer p{margin:6px 0}
 
 /* ===== v3 ===== */
 .fpanel{margin:12px 0 0;padding:12px}
-.fpanel .seg button{font-size:17px;min-height:50px}
-.fpanel .seg button[aria-pressed=true]{border-color:var(--g);background:var(--gl);color:var(--gd)}
-.fpanel .seg button.allb[aria-pressed=true]{border-color:#e08a1e;background:#fff0d2;color:#7a4a00}
 .fnote{font-size:14px;color:var(--mute);margin:8px 2px 0;line-height:1.5}
 .fnote.warn{color:#7a4a00;background:#fff0d2;border-radius:12px;padding:6px 10px}
 .bdg{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;margin:0 4px 4px 0;line-height:1.5;white-space:nowrap}
@@ -200,8 +197,22 @@ details.about a,footer a,footer p,details.about li{overflow-wrap:anywhere;word-b
 .bdg.s-x0{background:#e8f0d6;color:#3d5a14;border:1px solid #b5cf86}
 .bdg.s-x1{background:#dfe6f7;color:#243d7a;border:1px solid #98aee6}
 .bdg.s-x2{background:#f6e1e1;color:#7a2424;border:1px solid #e0a0a0}
-.chip.src{min-height:40px;padding:4px 12px;font-size:16px}
-.chip.src small{color:var(--mute);font-size:13px}
+
+details.srcfilter{margin:10px 0 4px;padding:2px 6px}
+details.srcfilter summary{font-size:12px;color:#6b6b6b;cursor:pointer;min-height:28px;display:flex;align-items:center}
+.srcbody{padding:4px 0 6px}
+#srcall{min-height:28px;padding:2px 10px;font-size:12px;box-shadow:none;margin-bottom:4px}
+#srcchips{gap:4px;margin-top:2px}
+.chip.src{min-height:28px;padding:2px 8px;font-size:11px;box-shadow:none;border-width:1px}
+.chip.src small{color:var(--mute);font-size:11px}
+.srcinfo{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:12px;color:#666}
+.srcinfo .bdg{font-size:11px;padding:1px 6px;opacity:.85;filter:saturate(.7)}
+.srcbadges{display:flex;flex-wrap:wrap;gap:4px}
+.srcinfo .rec{border-width:1px;padding:5px 8px;margin:6px 0;font-size:12px}
+.srcinfo .rec h5{font-size:12px;margin:0 0 2px}
+.srcinfo .rec .rt{font-size:12px;line-height:1.5;color:#555}
+.srcinfo .ou{font-size:12px;margin-top:4px}
+.srcinfo a{font-size:12px}
 .srcrow{margin-top:10px}
 .srcrow b{font-size:16px;color:var(--gd)}
 .loadnote{background:#fff3d6;border-radius:12px;padding:6px 12px;margin-top:8px;font-size:15px;color:#7a4300}
@@ -221,18 +232,14 @@ details.about a,footer a,footer p,details.about li{overflow-wrap:anywhere;word-b
 <div class="wrap">
 <header class="top">
   <h1>🌱 純素台灣大冒險</h1>
-  <p>環島蓋印章、轉盤選店、賓果挑戰、地圖猜店，四種玩法任你選！<br>預設只收錄「純素」店；也可切換成全部蔬食。</p>
+  <p>環島蓋印章、轉盤選店、賓果挑戰、地圖猜店，四種玩法任你選！<br>全台蔬食店一次收錄，純素店有綠色徽章。</p>
 </header>
+<div id="vegwait" class="hidden" role="status" style="position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:50;background:#fff3d6;color:#7a4300;border:2px solid #f0a840;border-radius:16px;padding:14px 22px;font-size:18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25)">⏳ 載入店家資料中…</div>
 <div id="boot">⏳ 正在載入資料…</div>
 <div class="panel fpanel hidden" id="fpanel">
-  <b style="color:var(--gd)">🔎 要玩哪一種店？</b>
-  <div class="seg" id="fseg" style="margin-top:8px"><button data-f="vegan" aria-pressed="true">🌱 只看純素</button><button data-f="all" class="allb" aria-pressed="false">🥗 全部蔬食</button></div>
-  <div class="fnote" id="fcount"></div>
-  <div class="fnote warn hidden" id="fwarn">⚠️ 「全部蔬食」包含素別未標示的店（可能含蛋奶或五辛），每間店都有橘色徽章提醒，請向店家確認。</div>
-  <div class="srcrow"><b>📚 來源（可多選，預設全選）</b> <button class="btn ghost sm" id="srcall" style="min-height:36px;padding:4px 12px;font-size:14px">全選</button>
-    <div class="chips" id="srcchips" style="margin-top:6px"></div></div>
-  <div class="loadnote hidden" id="loadnote"></div>
-</div>
+  <div class="fnote" id="fcount" style="margin-top:0"></div>
+  <div class="fnote warn" id="fwarn">⚠️ 非純素的店會有蛋奶素／蛋素／奶素或橘色「未標示」徽章（可能含蛋奶或五辛），請向店家確認。</div>
+  </div>
 <div class="modes hidden" id="modes">
   <button class="mode" id="m-adv" aria-pressed="true"><span class="e">🗺️</span>純素環島大冒險</button>
   <button class="mode" id="m-spin" aria-pressed="false"><span class="e">🎡</span>待會吃什麼</button>
@@ -311,6 +318,11 @@ details.about a,footer a,footer p,details.about li{overflow-wrap:anywhere;word-b
 </section>
 </main>
 
+<details class="srcfilter hidden" id="srcfilter">
+  <summary id="srcsum">📚 資料來源篩選（目前：全部）▾</summary>
+  <div class="srcbody"><button class="btn ghost sm" id="srcall">全選</button>
+    <div class="chips" id="srcchips"></div></div>
+</details>
 <details class="about hidden" id="about">
   <summary>📖 關於資料（來源、純素 vs 蔬食、授權、各縣市店數）</summary>
   <div id="aboutbody"></div>
@@ -456,9 +468,7 @@ async function loadBlock(id){
 }
 let ALL=[];const PBY={};
 function addPlaces(arr){for(let i=0;i<arr.length;i++){ALL.push(arr[i]);PBY[arr[i].id]=arr[i]}}
-const FKEY="vegan-filter-v1";
-let FLT="vegan";
-try{const r=JSON.parse(localStorage.getItem(FKEY)||"null");if(r&&(r.f==="vegan"||r.f==="all"))FLT=r.f}catch(e){}
+// v4.2：已移除素別切換；舊的 "vegan-filter-v1" localStorage 不再讀取（忽略即可）
 /* 來源篩選：只存「取消勾選」的來源，之後新增來源預設為勾選 */
 const SKEY="vegan-sources-v1";
 let SOFF=new Set(),SMASK=-1;
@@ -474,11 +484,10 @@ function loadVegP(){
 }
 try{
   addPlaces(await loadBlock("vegan"));
-  if(FLT==="all"){$("#boot").textContent="⏳ 正在載入全部蔬食資料…";await loadVegP()}
 }catch(err){$("#boot").textContent="資料載入失敗："+err;throw err}
 let P=[],byCounty={},withShops=[],P0=[];
 function setFilterData(){
-  P0=ALL.filter(p=>FLT==="all"||p.vl==="vegan");          // 只依素別
+  P0=ALL;                                                   // 全部店家（vegan＋veg）
   P=P0.filter(p=>(p.sm&SMASK)!==0);                         // 再依來源
   byCounty={};ORDER.forEach(c=>byCounty[c]=[]);
   P.forEach(p=>{(byCounty[p.county]=byCounty[p.county]||[]).push(p)});
@@ -522,14 +531,24 @@ const SRCBY={};SRCS.forEach((s,i)=>SRCBY[s.key]=Object.assign({cls:["vo2","ibamb
 const srcBadge=k=>{const s=SRCBY[k]||{badge:k,cls:"x0"};return el("span","bdg s-"+s.cls,"📚 "+(s.badge||s.name||k))};
 function badges(p){
   const w=el("div");
-  w.appendChild(el("span","bdg "+(p.vl==="vegan"?"vg":"vv"),p.vl==="vegan"?"🌱 純素":"🥗 蔬食／素別未標示"));
-  p.src.forEach(k=>w.appendChild(srcBadge(k)));
+  w.appendChild(vbadge(p));
   return w;
 }
+function vkind(p){
+  if(p.vl==="vegan")return "純素";
+  const t=(p.vlabel||"");
+  if(/蛋奶素/.test(t)||(/蛋素/.test(t)&&/奶素/.test(t)))return "蛋奶素";
+  if(/蛋素/.test(t))return "蛋素";
+  if(/奶素/.test(t))return "奶素";
+  return "未標示";
+}
+function vbadge(p){const k=vkind(p);return el("span","bdg "+(k==="純素"?"vg":"vv"),k==="純素"?"🌱 純素":k==="未標示"?"🥗 素別未標示":"🥗 "+k)}
 function warnLine(p){return p.vl==="vegan"?null:el("div","warnline","素別未標示，可能含蛋奶或五辛，請向店家確認"+(p.vlabel&&/分素別/.test(p.vlabel)?"（菜單分素別，含純素選項）":""))}
 function telHref(ph){const m=(ph||"").match(/^[0-9+\-\s()]+/);return m?"tel:"+m[0].replace(/[^0-9+]/g,""):null}
-// Chia 推薦 / EJ 待探索 備註區塊
-function recBlocks(p,s){
+// 來源資訊區塊（置於卡片最底）：來源徽章、Chia 推薦、EJ 待探索、原站連結
+function srcInfo(p){
+  const s=el("div","srcinfo");
+  const bw=el("div","srcbadges");p.src.forEach(k=>bw.appendChild(srcBadge(k)));s.appendChild(bw);
   if(p.chia&&p.chia.note){
     const b=el("div","rec");b.appendChild(el("h5",null,"🌟 Chia 推薦（@chiaa_veg）"));
     b.appendChild(el("p","rt",p.chia.note));
@@ -540,6 +559,8 @@ function recBlocks(p,s){
     const b=el("div","rec ej");b.appendChild(el("h5",null,"🧭 EJ 待探索"+(p.ej.veg?"（EJ 標註："+p.ej.veg+"）":"")));
     b.appendChild(el("p","rt",p.ej.note));s.appendChild(b);
   }
+  const ou=safeHttps(p.ou);if(ou){const m=el("div","ou");const a=el("a",null,"🔗 原站頁面");a.href=ou;a.target="_blank";a.rel="noopener";m.appendChild(a);s.appendChild(m)}
+  return s;
 }
 // 店家卡/結果卡通用元件。o: {noteDetail:true, nameTag:"h3"}
 function cardBase(p,o){
@@ -555,19 +576,23 @@ function cardBase(p,o){
   if(p.lk)s.appendChild(el("div","coarse",p.lk===1?"座標由地址（路名）概略轉換，位置可能有偏差":"座標由行政區概略轉換，位置僅供參考"));
   if(p.hours)s.appendChild(el("div","meta2","🕒 營業時間："+p.hours));
   if(p.phone){const m=el("div","meta2","📞 電話：");const h=telHref(p.phone);if(h){const a=el("a",null,p.phone);a.href=h;m.appendChild(a)}else m.appendChild(document.createTextNode(p.phone));s.appendChild(m)}
-  recBlocks(p,s);
   const sm=el("p","sum",summary(p));sm.style.whiteSpace="pre-line";s.appendChild(sm);
   const full=fullNote(p);
   if(o.noteDetail!==false&&full&&(full.length>summary(p).length+3||isVo2(p))){
     const dt=el("details");dt.appendChild(el("summary",null,"看完整備註"));dt.appendChild(el("pre",null,full));s.appendChild(dt);
   }
-  const ou=safeHttps(p.ou);if(ou){const m=el("div","meta2");const a=el("a",null,"🔗 原站頁面");a.href=ou;a.target="_blank";a.rel="noopener";m.appendChild(a);s.appendChild(m)}
   return s;
 }
 
 /* ===== 模式切換 ===== */
 const MODES=["adv","spin","bingo","guess"];
+let pendMode=null;
 function mode(m){
+  if(!vegLoaded){      // 所有玩法都需要全部店家：先等 veg 塊就緒再自動進入
+    pendMode=m;const w=$("#vegwait");w.classList.remove("hidden");
+    loadVegP().then(()=>{w.classList.add("hidden");const k=pendMode;pendMode=null;if(k)mode(k)}).catch(e=>{w.textContent="載入失敗："+e;console.error(e)});
+    return;
+  }
   MODES.forEach(k=>{$("#"+k).classList.toggle("hidden",k!==m);$("#m-"+k).setAttribute("aria-pressed",k===m)});
   if(m==="bingo")bingoShow();
   if(m==="guess")guessShow();
@@ -675,7 +700,7 @@ function renderProgress(){
   [["👣 出發囉",arrivedN>=1],["🧳 抵達 5 縣市",arrivedN>=5],["📮 第一個印章",Object.keys(S.stamps).length>=1]].forEach(([t,on])=>b.appendChild(el("span","badge"+(on?" on":""),t)));
   withShops.forEach(c=>{if(byCounty[c].length>=2&&byCounty[c].length<=40&&counted(c)===byCounty[c].length)b.appendChild(el("span","badge on","🌟 "+c.replace(/[市縣]$/,"")+"全收集"))});
   const inF=new Set(P.map(p=>p.id)),hid=Object.keys(S.stamps).filter(id=>!inF.has(+id)).length;
-  if(hid)b.appendChild(el("div","extra","另有 "+hid+" 間已蓋章的店不在目前篩選中（進度仍保留，切換「全部蔬食」就會看到）"));
+  if(hid)b.appendChild(el("div","extra","另有 "+hid+" 間已蓋章的店不在目前篩選中（進度仍保留，調整來源篩選就會看到）"));
   return master;
 }
 let wasMaster=null;
@@ -689,15 +714,15 @@ function filtered(c){
 function fillBody(c,body){
   body.textContent="";
   const shops=byCounty[c],n=shops.length,nextC=ORDER.find(k=>!S.arrived[k]);
-  const lbl=FLT==="vegan"?"純素":"蔬食";
+  const lbl="蔬食";
   if(!S.arrived[c]){
     const b=el("button","btn",n?"🚩 抵達"+c+"，解鎖店家！":"🚩 路過"+c);
     b.onclick=()=>{S.arrived[c]=1;save();toast("🎉 抵達"+c+"！"+(n?"解鎖 "+n+" 間"+lbl+"店":"這裡尚無收錄店家"));refresh(new Set([c]))};
     body.appendChild(b);
-    if(!n)body.appendChild(el("div","empty","尚無收錄店家"+(FLT==="vegan"?"（目前只看純素；切換「全部蔬食」也許有更多）":"")));
+    if(!n)body.appendChild(el("div","empty","尚無收錄店家"));
     return;
   }
-  if(!n){body.appendChild(el("div","empty","尚無收錄店家"+(FLT==="vegan"?"（目前只看純素）":"")));return}
+  if(!n){body.appendChild(el("div","empty","尚無收錄店家"));return}
   const st=cstate(c);
   if(n>PAGE){
     const ctl=el("div","ctl");
@@ -726,7 +751,7 @@ function fillBody(c,body){
 function renderCounties(openSet){
   const root=$("#counties");root.textContent="";
   const nextC=ORDER.find(c=>!S.arrived[c]);
-  const lbl=FLT==="vegan"?"純素":"蔬食";
+  const lbl="蔬食";
   ORDER.forEach((c,i)=>{
     const shops=byCounty[c],n=shops.length;
     const d=el("div","county"+(c===nextC?" next":"")+(openSet.has(c)?" open":""));d.id="c-"+c;
@@ -760,7 +785,7 @@ function shopCard(p){
     toast("🐾 蓋章成功！"+p.name);
     setTimeout(()=>refresh(new Set([p.county]),true),900);
   };
-  a.appendChild(b);s.appendChild(a);return s;
+  a.appendChild(b);s.appendChild(a);s.appendChild(srcInfo(p));return s;
 }
 function refresh(openSet,keepScroll){
   if(!openSet)openSet=new Set([...document.querySelectorAll(".county.open")].map(e=>e.id.slice(2)));
@@ -790,7 +815,7 @@ function fillSc(){
   scsel.appendChild(new Option("原站分類：全部",""));
   Object.keys(m).sort((a,b)=>m[b]-m[a]).slice(0,60).forEach(k=>scsel.appendChild(new Option(k+"（"+m[k]+"）",k)));
   scsel.value=m[keep]?keep:"";
-  $("#scrow").classList.toggle("hidden",FLT!=="all");
+  $("#scrow").classList.remove("hidden");
 }
 fillSc();
 const CATS=D.category.slice();
@@ -805,7 +830,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function trunc(s,n){return s.length>n?s.slice(0,n-1)+"…":s}
 function buildPool(){
   const cs=cats(),sc=scsel.value;
-  const pool=P.filter(p=>cs.includes(p.category)&&(FLT!=="all"||!sc||p.sc===sc));
+  const pool=P.filter(p=>cs.includes(p.category)&&(!sc||p.sc===sc));
   if(sel.value)return pool.filter(p=>p.county===sel.value);
   if(userPos)return pool.map(p=>[hav(userPos.lat,userPos.lng,p.lat,p.lng),p]).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);
   return [];
@@ -869,7 +894,7 @@ function show(p){
   const n=el("a","btn","🧭 開始導航");n.href=safeUrl(navUrl(p));n.target="_blank";n.rel="noopener";a.appendChild(n);
   const l=el("a","btn ghost","🗺️ 在 Google 地圖看店家");l.href=safeUrl(mapsUrl(p));l.target="_blank";l.rel="noopener";a.appendChild(l);
   d.appendChild(a);
-  d.appendChild(el("p","sum","出發前請確認營業時間與餐點內容喔！"));
+  d.appendChild(el("p","sum","出發前請確認營業時間與餐點內容喔！"));d.appendChild(srcInfo(p));
   r.appendChild(d);d.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
@@ -906,7 +931,7 @@ const SCDEF=[["自助餐","自助餐","🍱"],["麵食小吃","麵食小吃","�
 let CH={},CHG={county:[],cat:[],food:[]};   // CH: key -> {key,type,icon,label,title,stores}
 function buildChallenges(){
   CH={};CHG={county:[],cat:[],food:[]};
-  const noun=FLT==="vegan"?"純素店":"蔬食店";
+  const noun="蔬食店";
   withShops.forEach(c=>{const s=byCounty[c];if(s.length){const o={key:"c:"+c,type:"county",icon:"📍",label:c,title:"吃一家"+c+"的"+noun,stores:s};CH[o.key]=o;CHG.county.push(o)}});
   CATDEF.forEach(([c,l,i])=>{const s=P.filter(p=>p.category===c);if(s.length){const o={key:"k:"+c,type:"cat",icon:i,label:l,title:"吃一家「"+l+"」類的"+noun,stores:s};CH[o.key]=o;CHG.cat.push(o)}});
   SCDEF.forEach(([c,l,i])=>{const s=P.filter(p=>p.sc===c);if(s.length>=3){const o={key:"s:"+c,type:"cat",icon:i,label:l,title:"吃一家「"+l+"」（原站分類）的"+noun,stores:s};CH[o.key]=o;CHG.cat.push(o)}});
@@ -917,7 +942,7 @@ let B={size:5,cards:{}};
 try{const r=JSON.parse(localStorage.getItem(BKEY)||"null");if(r&&r.cards&&[3,4,5].includes(r.size))B=r}catch(e){}
 function bsave(){try{localStorage.setItem(BKEY,JSON.stringify(B))}catch(e){}}
 // 純素篩選沿用 v2 的 key（"3"/"4"/"5"）；全部蔬食另存 "5:all"
-const ckey=n=>(FLT==="vegan"?String(n):n+":all")+srcSuffix();
+const ckey=n=>String(n)+srcSuffix();   // 沿用舊預設（純素）卡片 key，讓既有賓果進度保留；舊「:all」卡片自然忽略
 const needK=n=>n*n-(n%2?1:0);
 const sizeOK=n=>Object.keys(CH).length>=needK(n);
 function newCard(n){
@@ -963,7 +988,7 @@ function renderBingo(popIdx){
   const n=B.size,c=card();
   document.querySelectorAll("#bsize button").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.n===n);b.disabled=!sizeOK(+b.dataset.n)});
   if(bnotice){toast(bnotice);bnotice=""}
-  $("#bmode").textContent=FLT==="vegan"?"🌱 目前篩選：只看純素（挑戰與店家都只含純素）":"🥗 目前篩選：全部蔬食（含素別未標示的店，各店有橘色徽章）";
+  $("#bmode").textContent="各店有素別徽章：純素（綠）、蛋奶素／蛋素／奶素／未標示（橘）";
   const lines=doneLines(c,n),inLine=new Set(lines.flat());
   const g=$("#bgrid");g.textContent="";g.className="bgrid n"+n;g.style.gridTemplateColumns="repeat("+n+",1fr)";
   let cnt=0;
@@ -1006,7 +1031,7 @@ function openCell(i){
   const hd=el("div","row");hd.style.justifyContent="space-between";
   hd.appendChild(el("h2",null,o.icon+" "+o.title));
   const cl=el("button","btn ghost sm","✕ 關閉");cl.onclick=closeSheet;hd.appendChild(cl);sheet.appendChild(hd);
-  sheet.appendChild(el("p","sum","符合的真實店家共 "+o.stores.length+" 間"+(o.type==="food"?"（以店名與備註關鍵字比對）":"")+"。出發前請確認營業時間與餐點內容。"+(FLT==="all"?"橘色徽章＝素別未標示，可能含蛋奶或五辛。":"")));
+  sheet.appendChild(el("p","sum","符合的真實店家共 "+o.stores.length+" 間"+(o.type==="food"?"（以店名與備註關鍵字比對）":"")+"。出發前請確認營業時間與餐點內容。"+"橘色徽章＝非純素（蛋奶素／蛋素／奶素／未標示），可能含蛋奶或五辛。"));
   const act=el("div","acts");
   const doneP=x.s!=null?PBY[x.s]:null;
   const mainBtn=el("button","btn"+(doneP?" ghost":""),doneP?"✔ 已完成：「"+doneP.name.slice(0,14)+"」（點此取消）":"🐾 我吃過了");
@@ -1039,7 +1064,7 @@ function openCell(i){
       const a=el("div","acts");a.appendChild(mapsLink(p,"🗺️ 在 Google 地圖開啟"));
       const b=el("button","btn sm"+(x.s===p.id?" ghost":""),x.s===p.id?"✔ 取消這家":"🐾 我吃過這家");
       b.onclick=()=>{setCell(i,x.s===p.id?null:p.id);closeSheet()};
-      a.appendChild(b);s.appendChild(a);list.appendChild(s);
+      a.appendChild(b);s.appendChild(a);s.appendChild(srcInfo(p));list.appendChild(s);
     });
     if(!fl.length)list.appendChild(el("div","empty","沒有符合的店"));
     cnt.textContent="顯示 "+show.length+" / "+fl.length+" 間";
@@ -1051,7 +1076,7 @@ function openCell(i){
 }
 document.querySelectorAll("#bsize button").forEach(b=>b.onclick=()=>{B.size=+b.dataset.n;bsave();renderBingo()});
 $("#bnew").onclick=()=>{
-  if(!confirm("確定要換一張新的賓果卡嗎？這張卡目前（"+B.size+"×"+B.size+"，"+(FLT==="vegan"?"純素":"全部蔬食")+"）的進度會被清除。"))return;
+  if(!confirm("確定要換一張新的賓果卡嗎？這張卡目前（"+B.size+"×"+B.size+"）的進度會被清除。"))return;
   B.cards[ckey(B.size)]=newCard(B.size);bsave();renderBingo();toast("🔄 已換新的一張！");
 };
 
@@ -1060,7 +1085,7 @@ const GKEY="vegan-guess-v1";
 let GR={map:{best:0,recent:[]},county:{best:0,recent:[]}};
 try{const r=JSON.parse(localStorage.getItem(GKEY)||"null");if(r&&r.map&&r.county)GR=r}catch(e){}
 // 純素沿用 v2 的 map / county；全部蔬食另存 map:all / county:all
-const gkey=m=>(FLT==="vegan"?m:m+":all")+srcSuffix();
+const gkey=m=>m+srcSuffix();   // 沿用舊預設 key，既有最佳分數保留
 function GRec(m){const k=gkey(m);const r=GR[k];if(!r||typeof r.best!=="number"||!Array.isArray(r.recent))GR[k]={best:0,recent:[]};return GR[k]}
 function gsave(){try{localStorage.setItem(GKEY,JSON.stringify(GR))}catch(e){}}
 const gscore=d=>Math.round(1000*Math.exp(-d/100));
@@ -1183,7 +1208,7 @@ const nameFor=p=>maskText(p.name,p);
 /* 遊戲流程 */
 let gmode="map";
 function gbestText(){
-  const R=GRec(gmode),b=R.best;return "🏅 "+(FLT==="vegan"?"純素":"全部蔬食")+"・"+(gmode==="map"?"地圖挑戰":"猜縣市")+"最佳分數："+(b?b+" 分":"還沒有紀錄")+(R.recent.length?"｜最近：" +R.recent.slice(0,5).join("、"):"");
+  const R=GRec(gmode),b=R.best;return "🏅 "+(gmode==="map"?"地圖挑戰":"猜縣市")+"最佳分數："+(b?b+" 分":"還沒有紀錄")+(R.recent.length?"｜最近：" +R.recent.slice(0,5).join("、"):"");
 }
 function guessShow(){
   if(!gG){$("#gstart").classList.remove("hidden");$("#gplay").classList.add("hidden");$("#gend").classList.add("hidden")}
@@ -1207,7 +1232,7 @@ function makeOptions(p){
 $("#gbegin").onclick=()=>{
   buildMap();
   const gp=guessPool();
-  if(!gp.length){toast("目前篩選下沒有可出題的店（座標精準的店不足），請調整來源或切換「全部蔬食」");return}
+  if(!gp.length){toast("目前篩選下沒有可出題的店（座標精準的店不足），請調整來源篩選");return}
   gG={mode:gmode,i:0,total:0,qs:sample(gp,10),res:[],revealed:false,guess:null};
   $("#gstart").classList.add("hidden");$("#gend").classList.add("hidden");$("#gplay").classList.remove("hidden");
   nextQ(0);
@@ -1218,7 +1243,7 @@ function nextQ(i){
   $("#gq").textContent="第 "+(i+1)+" / "+gG.qs.length+" 題";$("#gs").textContent="總分 "+gG.total;
   $("#gname").textContent=nameFor(p);$("#gcat").textContent=p.category+(p.sc&&p.sc!==p.category?"・"+p.sc:"");
   $("#ghint").textContent=hintFor(p);
-  const vb=$("#gvb");vb.textContent="";vb.appendChild(el("span","bdg "+(p.vl==="vegan"?"vg":"vv"),p.vl==="vegan"?"🌱 純素":"🥗 蔬食／素別未標示"));vb.appendChild(el("span",null,p.vlabel?"素別："+p.vlabel:""));
+  const vb=$("#gvb");vb.textContent="";vb.appendChild(vbadge(p));vb.appendChild(el("span",null,p.vlabel?"素別："+p.vlabel:""));
   $("#greveal").textContent="";
   clearOverlay();setView({x:0,y:0,w:PRJ.W});
   $("#gmapwrap").classList.toggle("hidden",county);
@@ -1276,11 +1301,11 @@ function revealMap(g){
   const bs=el("div","big2",String(sc));bs.dataset.score=sc;box.appendChild(bs);
   const dd=el("p",null,"距離 "+dk.toFixed(1)+" 公里");dd.id="gdist";box.appendChild(dd);
   box.appendChild(el("h3",null,p.name));
-  box.appendChild(badges(p));const wl=warnLine(p);if(wl)box.appendChild(wl);recBlocks(p,box);
+  box.appendChild(badges(p));const wl=warnLine(p);if(wl)box.appendChild(wl);
   box.appendChild(el("p","sum","📍 實際位置："+p.county+(p.district||"")+"（"+addr(p)+"）"));
   if(p.hours)box.appendChild(el("p","sum","🕒 "+p.hours));
   const a=el("div","acts");a.style.justifyContent="center";a.appendChild(mapsLink(p,"🗺️ 在 Google 地圖看店家"));box.appendChild(a);
-  box.appendChild(endBtn());r.appendChild(box);
+  box.appendChild(srcInfo(p));box.appendChild(endBtn());r.appendChild(box);
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function answerCounty(c){
@@ -1298,11 +1323,11 @@ function answerCounty(c){
   const box=el("div","result center");
   box.appendChild(el("div",null,ok?"🎉 答對了！+100 分":"😅 答錯了，正確答案是："+p.county));
   box.appendChild(el("h3",null,p.name));
-  box.appendChild(badges(p));const wl=warnLine(p);if(wl)box.appendChild(wl);recBlocks(p,box);
+  box.appendChild(badges(p));const wl=warnLine(p);if(wl)box.appendChild(wl);
   box.appendChild(el("p","sum","📍 "+p.county+(p.district||"")+"（"+addr(p)+"）"));
   if(p.hours)box.appendChild(el("p","sum","🕒 "+p.hours));
   const a=el("div","acts");a.style.justifyContent="center";a.appendChild(mapsLink(p,"🗺️ 在 Google 地圖看店家"));box.appendChild(a);
-  box.appendChild(endBtn());r.appendChild(box);
+  box.appendChild(srcInfo(p));box.appendChild(endBtn());r.appendChild(box);
   box.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 function rating(t,m){
@@ -1336,11 +1361,15 @@ function finish(){
   if(t>=gG.qs.length*(gG.mode==="map"?600:60))confetti(false);
   window.scrollTo(0,0);
 }
-window.__vm={MAINF,INSF,INSET_C,BND,get TINS(){return TINS},get GINS(){return GINS},get P(){return P},get ALL(){return ALL},hintFor,nameFor,gscore,PRJ,get CH(){return CH},B,get G(){return gG},hav,get FLT(){return FLT},get vegLoaded(){return vegLoaded},get SOFF(){return [...SOFF]},SK,PERF,mapsUrl,navUrl,guessPool,meta:DMETA};
+window.__vm={MAINF,INSF,INSET_C,BND,get TINS(){return TINS},get GINS(){return GINS},get P(){return P},get ALL(){return ALL},hintFor,nameFor,gscore,PRJ,get CH(){return CH},B,get G(){return gG},hav,get vegLoaded(){return vegLoaded},get SOFF(){return [...SOFF]},SK,PERF,mapsUrl,navUrl,guessPool,meta:DMETA};
 
 /* ===== 全域篩選（素別 × 來源） ===== */
 function srcCounts(){const m={};SK.forEach(k=>m[k]=0);P0.forEach(p=>p.src.forEach(k=>{if(k in m)m[k]++}));return m}
+function renderSrcSum(){
+  const n=SOFF.size;$("#srcsum").textContent="📚 資料來源篩選（目前："+(n?"已排除 "+n+" 個來源，顯示 "+(SK.length-n)+"／"+SK.length+" 個":"全部 "+SK.length+" 個來源")+"）▾";
+}
 function renderSrcChips(){
+  renderSrcSum();
   const box=$("#srcchips"),cnt=srcCounts();box.textContent="";
   SRCS.forEach(s=>{
     const l=el("label","chip src");const i=document.createElement("input");i.type="checkbox";i.value=s.key;i.checked=!SOFF.has(s.key);i.setAttribute("aria-label","來源："+s.name);
@@ -1356,9 +1385,7 @@ function renderSrcChips(){
 }
 $("#srcall").onclick=()=>{if(!SOFF.size)return;SOFF.clear();try{localStorage.setItem(SKEY,JSON.stringify({off:[]}))}catch(e){}calcMask();applyFilter()};
 function renderFilter(){
-  document.querySelectorAll("#fseg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===FLT));
-  $("#fcount").textContent="🌱 純素 "+DMETA.n.vegan+" 間｜🥗 全部蔬食 "+(DMETA.n.vegan+DMETA.n.veg)+" 間（目前顯示："+P.length+" 間，"+withShops.length+" 個縣市有店"+(SOFF.size?"；已篩選來源":"")+"）";
-  $("#fwarn").classList.toggle("hidden",FLT!=="all");
+  $("#fcount").textContent="共收錄 "+(DMETA.n.vegan+DMETA.n.veg)+" 間蔬食店（其中 "+DMETA.n.vegan+" 間標示純素）"+(SOFF.size?"；目前依來源篩選顯示 "+P.length+" 間，"+withShops.length+" 個縣市有店":"，"+withShops.length+" 個縣市有店")+(vegLoaded?"":"　⏳ 載入完整店家資料中…");
   $("#pl").textContent="環島進度";
 }
 function applyFilter(init){
@@ -1373,24 +1400,6 @@ function applyFilter(init){
   if(!init){guessShow();if(!$("#bingo").classList.contains("hidden"))renderBingo()}
   PERF.filterMs.push(+(performance.now()-t0).toFixed(1));
 }
-let switching=false;
-async function setFilter(f){
-  if(switching||f===FLT)return;
-  switching=true;
-  try{
-    if(f==="all"&&!vegLoaded){
-      const ln=$("#loadnote");ln.textContent="⏳ 載入蔬食資料中…（第一次切換才需要，約一兩秒）";ln.classList.remove("hidden");
-      document.querySelectorAll("#fseg button").forEach(b=>b.disabled=true);
-      try{await loadVegP()}finally{ln.classList.add("hidden");document.querySelectorAll("#fseg button").forEach(b=>b.disabled=false)}
-    }
-    FLT=f;try{localStorage.setItem(FKEY,JSON.stringify({f}))}catch(e){}
-    applyFilter();
-    toast(f==="vegan"?"🌱 已切換：只看純素":"🥗 已切換：全部蔬食（含素別未標示）");
-  }catch(err){toast("載入失敗："+err);console.error(err)}
-  finally{switching=false}
-}
-document.querySelectorAll("#fseg button").forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
-
 /* ===== 關於資料／頁尾 ===== */
 function linkTo(node,u,txt){const h=safeHttps(u);if(h){const a=el("a",null,txt||u);a.href=h;a.target="_blank";a.rel="noopener";node.appendChild(a)}else node.appendChild(document.createTextNode(txt||u||""))}
 function srcLine(node,s){
@@ -1412,7 +1421,7 @@ function renderAbout(){
     const c=byC[p.county]||(byC[p.county]={all:0,vegan:0,s:{}});c.all++;if(p.vl==="vegan")c.vegan++;
     p.src.forEach(k=>{if(!tot.s[k])return;tot.s[k].all++;if(p.vl==="vegan")tot.s[k].vegan++;c.s[k]=(c.s[k]||0)+1});
   });
-  if(!vegLoaded)add("div","loadnote","⏳ 「全部蔬食」資料尚未載入，下列統計目前只含純素店；載入完成後會自動更新。");
+  if(!vegLoaded)add("div","loadnote","⏳ 店家資料載入中，下列統計載入完成後會自動更新。");
   add("h4","資料來源（"+SRCS.length+" 個）");
   const u=el("ul");
   SRCS.forEach(s=>{
@@ -1425,29 +1434,29 @@ function renderAbout(){
   add("p","合計："+tot.all+" 間店（純素 "+tot.vegan+" 間）。一間店可同時被多個來源收錄，所以各來源店數相加會大於總數。");
   add("h4","去重規則");
   add("p","不同來源收錄同一間店時會合併成一筆，並顯示所有收錄它的來源徽章。判斷為同一間的條件：Google 店家編號（ftid／cid）相同，或店名相似且距離很近（座標精準時 150 公尺內；座標由地址概略轉換時放寬）。");
-  add("h4","純素 vs 蔬食");
-  add("p","🌱 純素：來源明確標示純素（如 VO2 清單、素食地圖「純素」、EJ 標「全素」、Chia 標示純素）。預設「只看純素」只含這些店。");
-  add("p","🥗 蔬食／素別未標示：來源沒有標示素別，或有素食選擇但非專門素食店，可能含蛋奶、五辛，請向店家確認。只在「全部蔬食」出現，並以橘色徽章標示。");
+  add("h4","素別徽章");
+  add("p","🌱 純素：來源明確標示純素（如 VO2 清單、素食地圖「純素」、EJ 標「全素」、Chia 標示純素）。");
+  add("p","🥗 非純素：依來源標示顯示「蛋奶素」「蛋素」「奶素」，來源沒有標示則顯示「未標示」，可能含蛋奶、五辛，請向店家確認；以橘色徽章標示。");
   add("h4","座標與「猜地點」");
   add("p","座標由「路名」或「行政區」概略轉換的店，卡片會註明「座標由地址概略轉換」，且不會放進「猜猜這家在哪裡」題庫（距離計分不準）；環島、轉盤、賓果照常。");
   add("h4","注意事項");
   add("p","營業時間、電話與備註來自各來源，可能已變動，出發前請向店家確認。為縮小檔案，過長的備註已截斷。「Chia 推薦」為作者曾琦雅（@chiaa_veg）的短評；「EJ 待探索」為 EJ 的個人備註。進度只存在你這台裝置的瀏覽器裡。");
   add("h4","各縣市店數（依來源）");
   const w=el("div","tblw"),tb=el("table","ct"),hr=el("tr");
-  ["縣市","全部蔬食","純素"].concat(SRCS.map(s=>s.badge||s.name)).forEach(h=>hr.appendChild(el("th",null,h)));tb.appendChild(hr);
+  ["縣市","合計","純素"].concat(SRCS.map(s=>s.badge||s.name)).forEach(h=>hr.appendChild(el("th",null,h)));tb.appendChild(hr);
   ORDER.concat(Object.keys(byC).filter(c=>!ORDER.includes(c))).forEach(c=>{
     const s=byC[c];if(!s)return;
     const tr=el("tr");tr.appendChild(el("td",null,c));[s.all,s.vegan].concat(SK.map(k=>s.s[k]||0)).forEach(x=>tr.appendChild(el("td",null,String(x))));tb.appendChild(tr);
   });
   const tr=el("tr");tr.appendChild(el("td",null,"合計"));[tot.all,tot.vegan].concat(SK.map(k=>tot.s[k].all)).forEach(x=>tr.appendChild(el("td",null,String(x))));tr.style.fontWeight="700";tb.appendChild(tr);
   w.appendChild(tb);r.appendChild(w);
-  add("p","※ 多個來源都收錄的店，會同時算在每個來源欄，所以來源欄相加會大於「全部蔬食」。");
+  add("p","※ 多個來源都收錄的店，會同時算在每個來源欄，所以來源欄相加會大於合計。");
 }
-window.__onVeg=()=>{renderAbout();renderFilter();renderSrcChips()};
+window.__onVeg=()=>{applyFilter(true);renderAbout()};
 applyFilter(true);
 renderAbout();
 $("#boot").remove();
-["fpanel","modes","mainw","about","foot"].forEach(id=>$("#"+id).classList.remove("hidden"));
+["fpanel","modes","mainw","srcfilter","about","foot"].forEach(id=>$("#"+id).classList.remove("hidden"));
 draw();
 PERF.interactive_ms=+performance.now().toFixed(1);window.__ready=true;
 if(!/[?&]noidle=1/.test(location.search)){
