@@ -1,0 +1,25 @@
+{
+  "name": "家計與投資",
+  "short_name": "家計與投資",
+  "description": "記帳、資產總覽、投資與貸款。資料只存在這台裝置。",
+  "lang": "zh-Hant",
+  "start_url": "/EJ-WORLD/family-finance/",
+  "scope": "/EJ-WORLD/family-finance/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#1b3348",
+  "icons": [
+    {
+      "src": "/EJ-WORLD/family-finance/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/EJ-WORLD/family-finance/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
