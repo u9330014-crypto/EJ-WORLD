@@ -1,4 +1,4 @@
-const CACHE = 'ej-food-wheel-shell-35';
+const CACHE = 'ej-food-wheel-shell-36';
 const ASSETS = [
   './',
   './index.html',
