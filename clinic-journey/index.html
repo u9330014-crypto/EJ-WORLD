@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="鄭宜哲醫師為慈濟志工整理的看診小工具：從掛號到回家，陪伴病人走完一條龍。">
+<title>AI 陪您看中醫：從掛號到回家的一條龍｜鄭宜哲醫師</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#f6f0e4;
+  --paper:#fffdf8;
+  --ink:#2a281f;
+  --muted:#5a5648;
+  --line:#e4d8c4;
+  --leaf:#1e5a46;
+  --leaf-2:#2f6b4f;
+  --leaf-soft:#e7f2eb;
+  --gold:#8a6a1f;
+  --gold-bg:#fff4d4;
+  --peach:#f8e6d6;
+  --shadow:0 4px 16px rgba(60,50,30,.10);
+  --display:"Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 400px at 50% -40px, #efe3c8 0%, transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:21px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+a{color:var(--leaf)}
+header{
+  background:linear-gradient(180deg,#1a4e3d 0%,#1e5a46 100%);
+  color:#fff;
+  padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 32px;
+  text-align:center;
+}
+header .kicker{
+  margin:0 0 10px;
+  font-size:16px;
+  letter-spacing:.18em;
+  opacity:.92;
+}
+header h1{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(28px,6.2vw,36px);
+  line-height:1.35;
+  margin:0 auto;
+  max-width:22em;
+}
+header .who{
+  margin:14px 0 0;
+  font-size:18px;
+  opacity:.96;
+}
+header .who b{font-weight:700}
+.wrap{max-width:680px;margin:0 auto;padding:20px 14px 48px}
+.lead{
+  background:var(--paper);
+  border-radius:20px;
+  padding:20px 20px 16px;
+  box-shadow:var(--shadow);
+  margin:-28px 0 22px;
+  position:relative;
+}
+.lead p{margin:0;color:var(--muted);font-size:20px}
+.steps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin:14px 0 0;
+}
+.steps span{
+  background:var(--leaf-soft);
+  color:var(--leaf);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:15px;
+  font-weight:700;
+}
+.card{
+  background:var(--paper);
+  border-radius:22px;
+  padding:22px 20px 20px;
+  margin:0 0 16px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+}
+.card header-row, .meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 8px;
+}
+.num{
+  flex:0 0 auto;
+  width:44px;height:44px;
+  border-radius:50%;
+  background:var(--leaf);
+  color:#fff;
+  font-family:var(--display);
+  font-size:24px;
+  display:flex;align-items:center;justify-content:center;
+  line-height:1;
+}
+.meta .stage{
+  display:block;
+  font-size:15px;
+  letter-spacing:.08em;
+  color:var(--gold);
+  font-weight:700;
+}
+.card h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:26px;
+  line-height:1.35;
+  margin:0;
+}
+.intro{margin:8px 0 16px;font-size:20px}
+.btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:64px;
+  padding:12px 18px;
+  border-radius:16px;
+  background:var(--leaf);
+  color:#fff !important;
+  text-decoration:none;
+  font-size:22px;
+  font-weight:700;
+  text-align:center;
+  line-height:1.3;
+  box-shadow:0 2px 0 #143c2f;
+}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.prompt:focus-visible{outline:4px solid #e0b43a;outline-offset:3px}
+.prompt{
+  background:var(--gold-bg);
+  border-left:6px solid var(--gold);
+  border-radius:12px;
+  padding:14px 16px;
+  margin:0 0 12px;
+}
+.prompt .lbl{
+  font-size:15px;
+  font-weight:700;
+  color:var(--gold);
+  letter-spacing:.06em;
+  margin:0 0 6px;
+}
+.prompt q, .prompt .say{
+  display:block;
+  font-size:20px;
+  font-weight:700;
+  line-height:1.5;
+  quotes:none;
+}
+.note{
+  background:#fff8ee;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:18px;
+  color:var(--muted);
+  margin:0;
+}
+.note strong{color:var(--ink)}
+.related h2{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:24px;
+  margin:8px 0 12px;
+}
+.related .btn{background:var(--leaf-2)}
+footer{
+  max-width:680px;
+  margin:0 auto;
+  padding:8px 20px calc(env(safe-area-inset-bottom,0px) + 36px);
+  text-align:center;
+  color:var(--muted);
+  font-size:18px;
+}
+footer .wish{
+  font-family:var(--display);
+  font-size:22px;
+  color:var(--ink);
+  margin:0 0 8px;
+}
+footer .links{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:16px;
+}
+@media (min-width:700px){
+  body{font-size:22px}
+  .wrap{padding:24px 20px 56px}
+}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">慈濟志工早會　2026-12-12</p>
+  <h1>【AI 陪您看中醫：從掛號到回家的一條龍】</h1>
+  <p class="who"><b>鄭宜哲醫師</b>　臺中慈濟醫院</p>
+</header>
+
+<div class="wrap">
+  <div class="lead">
+    <p>陪病人看中醫，從掛號前到回家後，都有小工具可以幫忙。請依看診順序往下走，需要的網頁按按鈕就能打開。</p>
+    <div class="steps">
+      <span>1 就診前</span>
+      <span>2 候診時</span>
+      <span>3 候診小遊戲</span>
+      <span>4 等拿藥</span>
+      <span>5 回家</span>
+      <span>6 回家</span>
+      <span>7 下次掛號</span>
+    </div>
+  </div>
+
+  <article class="card" id="find-doctor">
+    <div class="meta"><span class="num" aria-hidden="true">1</span><div><span class="stage">就診前</span><h2>用症狀找醫生</h2></div></div>
+    <p class="intro">不知道該掛誰，說出症狀，工具就幫忙找適合的科別和醫師。</p>
+    <a class="btn" href="https://claude.ai/artifact/6E2MdLMkkLcP4CWRvY6NHk" target="_blank" rel="noopener noreferrer">打開「用症狀找醫生」</a>
+    <p class="note" style="margin-top:12px"><strong>使用提醒：</strong>可先說出不適，以及想找的醫院（例如台中慈濟）。AI 可能說錯，請再問「證據在哪？這樣安全嗎？」不要把身分證、病歷或完整個資貼進去。志工可以陪伴詢問，但不代替病人做決定。</p>
+  </article>
+
+  <article class="card" id="constitution">
+    <div class="meta"><span class="num" aria-hidden="true">2</span><div><span class="stage">候診時</span><h2>體質量表認識自己</h2></div></div>
+    <p class="intro">等叫號的時間，用手機認識自己的體質。填完可選擇把報告寄到鄭宜哲醫師的院內信箱，或看診時再給醫師看。</p>
+    <a class="btn" href="https://tcm-constitution-ej.surge.sh/?dr=DM139753" target="_blank" rel="noopener noreferrer">打開體質量表</a>
+  </article>
+
+  <article class="card" id="diet-challenge">
+    <div class="meta"><span class="num" aria-hidden="true">3</span><div><span class="stage">候診時</span><h2>候診小遊戲：體質飲食大挑戰</h2></div></div>
+    <p class="intro">先選自己的體質，像電視益智節目一樣挑戰 15 題飲食宜忌問答，答對獎金一路往上衝百萬，邊玩邊記住自己該多吃、該少吃什麼。</p>
+    <a class="btn" href="https://claude.ai/artifact/3yrRfmFcSA2jKyD6JHwdey" target="_blank" rel="noopener noreferrer">打開「體質飲食大挑戰」</a>
+  </article>
+
+  <article class="card" id="herb-garden">
+    <div class="meta"><span class="num" aria-hidden="true">4</span><div><span class="stage">等拿藥</span><h2>3D 藥園親近草藥</h2></div></div>
+    <p class="intro">等藥的空檔，走進慈院藥草園，看看平常吃的藥長什麼樣子。</p>
+    <a class="btn" href="https://u9330014-crypto.github.io/EJ-WORLD/tzuchi-herb-garden/" target="_blank" rel="noopener noreferrer">進入 3D 藥園</a>
+  </article>
+
+  <article class="card" id="daai-tcm">
+    <div class="meta"><span class="num" aria-hidden="true">5</span><div><span class="stage">回家</span><h2>大愛學漢醫搜尋</h2></div></div>
+    <p class="intro">想複習醫師說的養生方法，用主題、醫師或症狀就能找到大愛學漢醫影片。</p>
+    <a class="btn" href="https://daai-tcm-clinic.surge.sh/" target="_blank" rel="noopener noreferrer">搜尋大愛學漢醫</a>
+  </article>
+
+  <article class="card" id="daai-doctor">
+    <div class="meta"><span class="num" aria-hidden="true">6</span><div><span class="stage">回家</span><h2>大愛醫生館搜尋</h2></div></div>
+    <p class="intro">同一套方法，也可以找大愛醫生館各科的衛教節目。</p>
+    <a class="btn" href="https://daai-doctor-clinic.surge.sh/" target="_blank" rel="noopener noreferrer">搜尋大愛醫生館</a>
+  </article>
+
+  <article class="card" id="calendar">
+    <div class="meta"><span class="num" aria-hidden="true">7</span><div><span class="stage">下次掛號</span><h2>對手機說一句，就記入行事曆</h2></div></div>
+    <p class="intro">掛號單不用再印。對手機說一次，時間到會提前提醒，特別適合長輩。</p>
+    <div class="prompt">
+      <p class="lbl">可以對 Gemini 這樣說</p>
+      <p class="say">「下週三早上中醫回診，請記入行事曆，並在前一天晚上提醒我。」</p>
+    </div>
+    <p class="note"><strong>使用提醒：</strong>打開 Gemini，並連結 Google 行事曆，最為方便；也可以請 Siri 或 Google 助理做類似提醒。請當場確認行事曆裡已經出現回診與提醒。實際掛號仍以醫院作業為準。</p>
+  </article>
+
+  <article class="card related" id="waiting-edu">
+    <h2>相關連結：候診小百科</h2>
+    <p class="intro">一分鐘認識體質。體質量表填完後，也可以從報告連到這裡。</p>
+    <a class="btn" href="https://tcm-waiting-edu-ej.surge.sh/" target="_blank" rel="noopener noreferrer">打開候診小百科</a>
+  </article>
+</div>
+
+<footer>
+  <p class="wish">科技始終來自人性。省下的是等待和奔波，留下來的是陪伴。</p>
+  <p>鄭宜哲醫師　臺中慈濟醫院<br>此頁僅供志工與民眾參考，實際診療請依醫師看診建議。</p>
+  <div class="links">
+    <a class="btn" href="https://www.facebook.com/share/1FrDerW7La/" target="_blank" rel="noopener">鄭宜哲醫師 臉書</a>
+    <a class="btn" href="https://youtube.com/channel/UCJTb2INugzZShfbJNIuWNkg" target="_blank" rel="noopener">YouTube 頻道：宜哲 鄭</a>
+  </div>
+</footer>
+</body>
+</html>
