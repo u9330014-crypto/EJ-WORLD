@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>問診助手</title>
+<meta name="claude:search" content="問診助手：中醫門診文書的啟動頁。四個青花藍按鈕，分別是門診病歷、老病歷優化、診斷碼核對、計針與留針，點了就帶著開場句在 Claude 開新對話，也能複製開場句。頁面不收集、不儲存資料。也可稱為病歷助手、clinic charting launcher。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a2b);--ink:light-dark(#14263b,#e8f0f7);--soft:light-dark(#52657a,#a3b6c8);--blue:light-dark(#1b4f8f,#1d4a80);--line:light-dark(#cfdbe6,#2b425a);--warn:light-dark(#fff4dc,#3a2d10)}
+[data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:560px;margin:auto;padding:24px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:0 0 16px}
+.warn{background:var(--warn);border-radius:10px;padding:12px 14px;margin:0 0 20px;font-size:16px}
+.row{display:flex;gap:8px;margin-bottom:12px}
+a.go{flex:1;min-width:0;background:var(--blue);color:#fff;text-decoration:none;border-radius:10px;padding:14px 16px}
+a.go b{display:block;font-size:19px}a.go span{font-size:15px}
+button{flex:none;width:64px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;font-size:15px}
+:focus-visible{outline:3px solid #e2a83a;outline-offset:2px}
+.hint{color:var(--soft);font-size:15px;margin:20px 0 0}
+</style></head><body><main>
+<h1>問診助手</h1>
+<p class="warn">請先遮蔽姓名、病歷號、身分證號、生日與電話，再貼上文字或上傳照片。錄音前先取得病人同意。</p>
+<div id="list"></div>
+<p class="hint" id="msg" role="status">點藍色按鈕會在 Claude 開新對話。若輸入框是空的，回來按「複製」再貼上。</p>
+</main>
+<script>
+// [名稱, 說明, 帶入 Claude 的開場句]。這一頁不收集、不儲存任何資料
+const JOBS=[
+ ['門診病歷','對話整理成主觀、客觀','使用問診助手，做「門診跟診與病歷撰寫」。我接著會貼上已去識別化的門診對話，請整理成【主觀】【客觀】，沒問到的不要補。'],
+ ['老病歷優化','翻拍照片整理成精簡版','使用問診助手，做「照片老病歷優化（精簡版）」。我接著會上傳已遮蔽個資的病歷照片，請整理成可直接貼入的【主觀】【客觀】。'],
+ ['診斷碼核對','疏漏、左右側、針灸複雜度','使用問診助手，做「診斷碼核對與申報提醒」。我接著會貼上已去識別化的病歷與診斷碼，請只列簡要重點。'],
+ ['計針與留針','針數核對、留針時間','使用問診助手，做「針灸流程管理」。請先問我各部位針數與留針開始時間。']];
+const list=document.getElementById('list'),msg=document.getElementById('msg');
+for(const [name,desc,prompt] of JOBS){
+ const row=document.createElement('div');row.className='row';
+ const a=document.createElement('a');a.className='go';a.href='https://claude.ai/new?q='+encodeURIComponent(prompt);a.target='_blank';a.rel='noopener noreferrer';
+ const b=document.createElement('b');b.textContent=name;const s=document.createElement('span');s.textContent=desc;a.append(b,s);
+ const c=document.createElement('button');c.type='button';c.textContent='複製';c.setAttribute('aria-label','複製「'+name+'」的開場句');
+ c.onclick=async()=>{try{await navigator.clipboard.writeText(prompt);msg.textContent='已複製「'+name+'」的開場句，請到 Claude 貼上。'}catch{msg.textContent='無法自動複製，請在 Claude 輸入：問診助手，'+name}};
+ row.append(a,c);list.append(row);
+}
+</script></body></html>
